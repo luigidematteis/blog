@@ -1,0 +1,14 @@
+{
+  "name": "minimalist-static-blog",
+  "version": "1.0.0",
+  "description": "A minimalist, custom, SEO-optimized static blog architecture built from scratch.",
+  "type": "module",
+  "main": "build.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^12.0.1"
+  }
+}

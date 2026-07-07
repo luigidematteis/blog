@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:url" content="{{OG_URL}}">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+
+  <!-- Portfolio Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="{{ROOT_PATH}}styles.css">
+</head>
+<body>
+
+  <!-- Aligned Site Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="logo" href="https://luigidematteis.github.io/">LDM<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="https://luigidematteis.github.io/#about">About</a></li>
+          <li><a href="https://luigidematteis.github.io/#work">Outstanding Work</a></li>
+          <li><a href="https://luigidematteis.github.io/#skills">Skills</a></li>
+          <li><a href="{{ROOT_PATH}}index.html" class="active">Blog</a></li>
+          <li><a href="https://luigidematteis.github.io/#contact">Get In Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <main id="main" class="site-main wrap">
+    {{CONTENT}}
+  </main>
+
+  <!-- Aligned Footer -->
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Luigi De Matteis</p>
+      <p>LDM // SWE // DEVOPS // CLOUD</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Mobile Nav Logic -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const primaryNav = document.getElementById('primaryNav');
+
+    if(navToggle && primaryNav){
+      navToggle.addEventListener('click', () => {
+        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !isExpanded);
+        primaryNav.classList.toggle('open');
+      });
+
+      primaryNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          primaryNav.classList.remove('open');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

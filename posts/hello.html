@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Hello World! Welcome to My Blog — Luigi De Matteis Blog</title>
+  <meta name="description" content="Opening up my personal dev journal to the world.">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hello World! Welcome to My Blog — Luigi De Matteis Blog">
+  <meta property="og:description" content="Opening up my personal dev journal to the world.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:url" content="posts/hello.html">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hello World! Welcome to My Blog — Luigi De Matteis Blog">
+  <meta name="twitter:description" content="Opening up my personal dev journal to the world.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Portfolio Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <!-- Aligned Site Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="logo" href="https://luigidematteis.github.io/">LDM<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="https://luigidematteis.github.io/#about">About</a></li>
+          <li><a href="https://luigidematteis.github.io/#work">Outstanding Work</a></li>
+          <li><a href="https://luigidematteis.github.io/#skills">Skills</a></li>
+          <li><a href="../index.html" class="active">Blog</a></li>
+          <li><a href="https://luigidematteis.github.io/#contact">Get In Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <main id="main" class="site-main wrap">
+    
+      <article class="post">
+        <header class="post-header">
+          
+        <div class="card-icon-container" style="margin: 0 auto 1.5rem;">
+          <img src="../assets/photo.jpg" class="card-icon-image" alt="Article icon" />
+        </div>
+      
+          <p class="eyebrow">July 7, 2026 &bull; By Luigi De Matteis</p>
+          <h1 class="post-title">Hello World! Welcome to My Blog</h1>
+          <div class="chips" style="justify-content: center; margin-top: 16px; margin-bottom: 24px;">
+            <span class="chip">#hello-world</span>
+<span class="chip">#blog</span>
+<span class="chip">#technology</span>
+          </div>
+        </header>
+        
+        <div class="post-body">
+          <p>Hi! I&#39;m Luigi De Matteis, a Software/DevOps and Cloud Engineer with over 4 years of experience in the industry.</p>
+<p>I started my career as a Software Engineer, and due to project circumstances, I had the opportunity to learn Kubernetes. Since then, my journey into DevOps and Cloud Engineering began. Having worked in both startups and enterprise environments, I&#39;ve learned to look beyond just the technical challenges and focus on how to become a better problem solver.</p>
+<p>I&#39;ve always kept a personal dev journal, and I’ve finally decided to turn those notes into a blog where I&#39;ll be sharing thoughts mostly on technical topics.</p>
+<p>I hope you enjoy it! Feel free to reach out with questions or just to say hi using the contact section.</p>
+<p>Thanks for reading!</p>
+<hr>
+<p>Find me on <a href="https://github.com/luigidematteis">GitHub</a>.</p>
+
+        </div>
+        <div class="post-footer">
+          <a href="../index.html" class="back-link">&larr; Back to Articles</a>
+        </div>
+      </article>
+    
+  </main>
+
+  <!-- Aligned Footer -->
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Luigi De Matteis</p>
+      <p>LDM // SWE // DEVOPS // CLOUD</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Mobile Nav Logic -->
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const primaryNav = document.getElementById('primaryNav');
+
+    if(navToggle && primaryNav){
+      navToggle.addEventListener('click', () => {
+        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !isExpanded);
+        primaryNav.classList.toggle('open');
+      });
+
+      primaryNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navToggle.setAttribute('aria-expanded', 'false');
+          primaryNav.classList.remove('open');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
