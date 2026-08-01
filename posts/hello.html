@@ -3,59 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
+  <meta name="theme-color" content="#050607">
+
   <title>Hello World! Welcome to My Blog — Luigi De Matteis Blog</title>
   <meta name="description" content="Opening up my personal dev journal to the world.">
-  
-  <!-- Open Graph / Facebook -->
+
   <meta property="og:type" content="article">
   <meta property="og:title" content="Hello World! Welcome to My Blog — Luigi De Matteis Blog">
   <meta property="og:description" content="Opening up my personal dev journal to the world.">
   <meta property="og:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80">
   <meta property="og:url" content="posts/hello.html">
-  
-  <!-- Twitter -->
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hello World! Welcome to My Blog — Luigi De Matteis Blog">
   <meta name="twitter:description" content="Opening up my personal dev journal to the world.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80">
 
-  <!-- Portfolio Web Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Custom Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-
-  <!-- Aligned Site Header -->
-  <header class="site-header">
-    <div class="nav-inner">
-      <a class="logo" href="https://luigidematteis.github.io/">LDM<span>.</span></a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
-      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-        <ul>
-          <li><a href="https://luigidematteis.github.io/#about">About</a></li>
-          <li><a href="https://luigidematteis.github.io/#work">Outstanding Work</a></li>
-          <li><a href="https://luigidematteis.github.io/#skills">Skills</a></li>
-          <li><a href="../index.html" class="active">Blog</a></li>
-          <li><a href="https://luigidematteis.github.io/#contact">Get In Touch</a></li>
-        </ul>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <a class="brand" href="https://luigidematteis.github.io/" aria-label="Luigi De Matteis, home"><span class="brand-mark">LDM</span><span class="brand-dot">.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation" data-menu-toggle><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav>
+      <a href="https://luigidematteis.github.io/#work">Work</a>
+      <a href="https://luigidematteis.github.io/#experience">Experience</a>
+      <a href="https://luigidematteis.github.io/#space">Space</a>
+      <a href="https://luigidematteis.github.io/#about">About</a>
+      <a href="../index.html" class="is-active">Blog</a>
+      <a class="nav-cta" href="mailto:ldematteis123@gmail.com">Contact</a>
+    </nav>
   </header>
 
-  <!-- Content Container -->
-  <main id="main" class="site-main wrap">
+  <main id="main" class="site-main">
     
       <article class="post">
         <header class="post-header">
@@ -90,33 +74,49 @@
     
   </main>
 
-  <!-- Aligned Footer -->
   <footer>
-    <div class="wrap">
-      <p>&copy; 2026 Luigi De Matteis</p>
-      <p>LDM // SWE // DEVOPS // CLOUD</p>
+    <p>© <span data-year>2026</span> Luigi De Matteis</p>
+    <div>
+      <a href="https://github.com/luigidematteis" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/luigi-de-matteis-a8157b223/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://luigidematteis.github.io/">Portfolio</a>
     </div>
+    <p>LDM / SOFTWARE / PLATFORM / SECURITY</p>
   </footer>
 
-  <!-- Interactive Mobile Nav Logic -->
   <script>
-    const navToggle = document.getElementById('navToggle');
-    const primaryNav = document.getElementById('primaryNav');
+    const header = document.querySelector("[data-header]");
+    const menuToggle = document.querySelector("[data-menu-toggle]");
+    const nav = document.querySelector("[data-nav]");
+    const desktopMedia = window.matchMedia("(min-width: 901px)");
+    const yearEl = document.querySelector("[data-year]");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    if(navToggle && primaryNav){
-      navToggle.addEventListener('click', () => {
-        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', !isExpanded);
-        primaryNav.classList.toggle('open');
-      });
+    const closeMenu = () => {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      nav.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+    };
 
-      primaryNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navToggle.setAttribute('aria-expanded', 'false');
-          primaryNav.classList.remove('open');
-        });
-      });
-    }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      nav.classList.toggle("is-open", !isOpen);
+      document.body.classList.toggle("menu-open", !isOpen);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+    desktopMedia.addEventListener("change", (event) => { if (event.matches) closeMenu(); });
+    window.addEventListener("pageshow", closeMenu);
+    window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
   </script>
 </body>
 </html>
